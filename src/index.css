@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  --color-accent-400: #fde047;
+  --color-accent-500: #eab308;
+  --color-accent-600: #ca8a04;
+
+  --color-ink: #0f172a;
+  --color-paper: #ffffff;
+}
+
+:root {
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeSpeed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Safe-area aware floating offset */
+.floating-bottom-safe {
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ============================================================================
+   GPU-ONLY ROUTE, TAB, DRAWER & MODAL TRANSITIONS (transform + opacity only)
+   ============================================================================ */
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-enter {
+  will-change: opacity, transform;
+  animation: pageEnter 250ms var(--ease-cinematic) backwards;
+}
+
+.animate-page-settled {
+  will-change: auto;
+}
+
+@keyframes tabSlideFromRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tabSlideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-tab-right {
+  animation: tabSlideFromRight 220ms var(--ease-cinematic) backwards;
+}
+
+.animate-tab-left {
+  animation: tabSlideFromLeft 220ms var(--ease-cinematic) backwards;
+}
+
+@keyframes drawerEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-drawer-enter {
+  animation: drawerEnter 220ms var(--ease-cinematic) backwards;
+}
+
+@keyframes sectionFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-section-fade {
+  animation: sectionFade 220ms var(--ease-cinematic) backwards;
+}
+
+@keyframes modalEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale3d(0.98, 0.98, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 220ms var(--ease-cinematic) backwards;
+}
+
+/* ============================================================================
+   ONCE-ONLY SCROLL REVEAL (500ms ease-out, GPU transform + opacity only)
+   ============================================================================ */
+
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 500ms var(--ease-cinematic),
+    transform 500ms var(--ease-cinematic);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+.reveal-settled {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+.reveal-delay-0 {
+  transition-delay: 0ms;
+}
+
+.reveal-delay-1 {
+  transition-delay: 70ms;
+}
+
+.reveal-delay-2 {
+  transition-delay: 140ms;
+}
+
+.reveal-delay-3 {
+  transition-delay: 210ms;
+}
+
+/* ============================================================================
+   GPU-COMPOSITED NAVBAR INDICATOR (transform + opacity only, zero width anim)
+   ============================================================================ */
+
+.nav-active-indicator {
+  width: 1px;
+  transform-origin: left center;
+  opacity: var(--nav-ind-opacity, 0);
+  transform: translate3d(var(--nav-ind-x, 0px), 0, 0) scaleX(var(--nav-ind-scale, 0));
+}
+
+.nav-indicator-animated {
+  will-change: transform, opacity;
+  transition:
+    transform 260ms var(--ease-cinematic),
+    opacity 180ms var(--ease-cinematic);
+}
+
+/* ============================================================================
+   STATIC LUMINOUS GLOW SHADOWS (never animated — zero repaint lag on mobile)
+   ============================================================================ */
+
+.glow-instagram {
+  box-shadow: 0 6px 20px rgba(220, 39, 67, 0.42), 0 2px 8px rgba(188, 24, 136, 0.28);
+}
+
+.cta-glow-blue {
+  box-shadow: 0 8px 22px -4px rgba(37, 99, 235, 0.42), 0 2px 6px -1px rgba(37, 99, 235, 0.25);
+}
+
+.cta-glow-emerald {
+  box-shadow: 0 8px 22px -4px rgba(5, 150, 105, 0.4), 0 2px 6px -1px rgba(5, 150, 105, 0.24);
+}
+
+.cta-glow-amber {
+  box-shadow: 0 8px 24px -3px rgba(251, 191, 36, 0.48), 0 2px 8px -1px rgba(245, 158, 11, 0.32);
+}
+
+.badge-glow-blue {
+  box-shadow: 0 6px 18px -2px rgba(37, 99, 235, 0.45);
+}
+
+.badge-glow-dark {
+  box-shadow: 0 6px 16px -2px rgba(15, 23, 42, 0.34);
+}
+
+.icon-glow {
+  box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.18);
+}
+
+/* ============================================================================
+   DESKTOP-ONLY HOVER MOTION (guarded by hover:hover so mobile never sticks)
+   ============================================================================ */
+
+.hover-lift,
+.hover-scale {
+  transition:
+    transform 220ms var(--ease-cinematic),
+    background-color 200ms var(--ease-cinematic),
+    border-color 200ms var(--ease-cinematic),
+    color 200ms var(--ease-cinematic),
+    opacity 200ms var(--ease-cinematic);
+}
+
+.hover-zoom,
+.hover-arrow {
+  transition: transform 220ms var(--ease-cinematic);
+}
+
+.hover-scale:active {
+  transform: scale3d(0.96, 0.96, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .hover-scale:hover {
+    transform: scale3d(1.04, 1.04, 1);
+  }
+
+  .group:hover .hover-zoom {
+    transform: scale3d(1.04, 1.04, 1);
+  }
+
+  .group:hover .hover-arrow {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+/* ============================================================================
+   ACCESSIBILITY: RESPECT PREFERS-REDUCED-MOTION
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-tab-right,
+  .animate-tab-left,
+  .animate-drawer-enter,
+  .animate-section-fade,
+  .animate-modal-enter {
+    animation: none;
+    will-change: auto;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .nav-indicator-animated,
+  .hover-lift,
+  .hover-scale,
+  .hover-zoom,
+  .hover-arrow {
+    transition: none;
+    will-change: auto;
+  }
+
+  .hover-lift:hover,
+  .hover-scale:hover,
+  .hover-scale:active,
+  .group:hover .hover-zoom,
+  .group:hover .hover-arrow {
+    transform: none;
+  }
+}
