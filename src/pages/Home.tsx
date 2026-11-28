@@ -206,7 +206,7 @@ const HomeLessonCard = memo(function HomeLessonCard({ lesson }: { lesson: Resolv
         <ul className="space-y-2.5 mb-7">
           {lesson.features.map((feat, i) => (
             <li key={i} className="flex items-start text-sm text-slate-700">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mr-2.5 mt-0.5 drop-shadow-xs" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mr-2.5 mt-0.5" />
               <span>{feat}</span>
             </li>
           ))}
@@ -262,6 +262,8 @@ const StudentPassCard = memo(function StudentPassCard({
           <img
             src={pass.image}
             alt={`${pass.reviewer} — ${pass.name}`}
+            width={680}
+            height={510}
             referrerPolicy="no-referrer"
             onError={handleError}
             className="w-full h-full object-cover object-[50%_20%] hover-zoom"
@@ -321,7 +323,7 @@ const GoogleReviewCard = memo(function GoogleReviewCard({ review }: { review: Go
       <div>
         <div className="flex items-center gap-0.5 text-amber-500 mb-3.5">
           {FIVE_STARS.map((i) => (
-            <Star key={i} className="w-4 h-4 fill-current drop-shadow-xs" />
+            <Star key={i} className="w-4 h-4 fill-current" />
           ))}
         </div>
         <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
@@ -381,6 +383,8 @@ const StudentPassModal = memo(function StudentPassModal({
           <img
             src={student.image}
             alt={`${student.reviewer} — ${student.name}`}
+            width={1360}
+            height={1020}
             referrerPolicy="no-referrer"
             className="w-full h-full object-contain object-center"
             decoding="async"
@@ -500,7 +504,7 @@ function Home() {
               >
                 <span className="flex items-center text-amber-500">
                   {FIVE_STARS.map((i) => (
-                    <Star key={i} className="w-4 h-4 fill-current drop-shadow-xs" />
+                    <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </span>
                 <span>5-Star Rating on Google</span>
@@ -667,7 +671,7 @@ function Home() {
                 rel="noopener noreferrer"
                 className="text-xs sm:text-sm font-bold text-amber-700 hover:text-amber-900 mb-1.5 inline-flex items-center gap-1.5 transition-colors duration-200"
               >
-                <Star className="w-4 h-4 fill-amber-500 text-amber-500 drop-shadow-xs" />
+                <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
                 <span>5-Star Rating on Google</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>

@@ -244,12 +244,7 @@ function PostcodeChecker({ onPostcodeVerified, className = '' }: PostcodeChecker
       )}
 
       {/* Selected Zone Area Details */}
-      <div
-        key={activeZone}
-        className={`bg-white rounded-xl border border-slate-200 p-4 ${
-          activeZone === 'south' ? 'animate-tab-right' : 'animate-tab-left'
-        }`}
-      >
+      <div className="bg-white rounded-xl border border-slate-200 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <span className="text-xs font-bold text-slate-900">{zoneInfo.label} Coverage</span>
           <span className="text-[11px] font-medium text-slate-500 tabular-nums">

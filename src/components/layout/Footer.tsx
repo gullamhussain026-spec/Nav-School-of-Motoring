@@ -30,8 +30,7 @@ function Footer() {
           <div className="md:col-span-1">
             <Link
               to="/"
-              state={{ scrollBehavior: 'smooth' }}
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              onClick={() => window.scrollTo(0, 0)}
               className="flex items-center gap-2.5 mb-4 group"
             >
               <div className="bg-blue-600 text-white p-2.5 rounded-xl group-hover:bg-blue-500 transition-colors duration-200 cta-glow-blue">

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { memo, useState, useCallback, type AnimationEvent } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/ScrollToTop';
@@ -17,24 +17,18 @@ import Contact from './pages/Contact';
 
 const AppRoutes = memo(function AppRoutes() {
   const { pathname } = useLocation();
-  const [settledPath, setSettledPath] = useState<string>(() => pathname);
+  const hasMountedRef = useRef(false);
 
-  const handleAnimationEnd = useCallback(
-    (e: AnimationEvent<HTMLDivElement>) => {
-      if (e.target === e.currentTarget) {
-        setSettledPath(pathname);
-      }
-    },
-    [pathname]
-  );
+  useEffect(() => {
+    hasMountedRef.current = true;
+  }, []);
 
-  const isSettled = settledPath === pathname;
-  const wrapperClass = isSettled
-    ? 'animate-page-settled overflow-x-clip'
-    : 'animate-page-enter overflow-x-clip';
+  const wrapperClass = hasMountedRef.current
+    ? 'animate-page-enter overflow-x-clip'
+    : 'overflow-x-clip';
 
   return (
-    <div key={pathname} className={wrapperClass} onAnimationEnd={handleAnimationEnd}>
+    <div key={pathname} className={wrapperClass}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/courses" element={<Courses />} />

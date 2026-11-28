@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState, ReactNode } from 'react';
+import { memo, useLayoutEffect, useRef, useState, ReactNode } from 'react';
 
 type RevealCallback = () => void;
 
@@ -31,26 +31,19 @@ function getSharedObserver(): IntersectionObserver | null {
         }
       },
       {
-        threshold: 0.06,
-        rootMargin: '0px 0px -24px 0px'
+        threshold: 0.01,
+        rootMargin: '80px 0px 80px 0px'
       }
     );
   }
   return sharedObserver;
 }
 
-function isElementInOrAboveViewport(el: Element): boolean {
+function isNearOrAboveViewport(el: Element): boolean {
   const rect = el.getBoundingClientRect();
   const vh = window.innerHeight || document.documentElement.clientHeight;
-  return rect.top < vh - 12;
+  return rect.top < vh + 80;
 }
-
-const DELAY_CLASSES = [
-  'reveal-delay-0',
-  'reveal-delay-1',
-  'reveal-delay-2',
-  'reveal-delay-3'
-] as const;
 
 interface RevealProps {
   children: ReactNode;
@@ -59,77 +52,54 @@ interface RevealProps {
 }
 
 /**
- * 60fps GPU-only scroll reveal (transform + opacity).
- * - Runs ONCE ONLY (immediately unobserves on reveal so browser tab switches never replay or flicker).
- * - Automatically releases will-change once settled to keep mobile GPU memory low.
- * - Immediately visible when prefers-reduced-motion is enabled.
+ * Zero-lag once-only reveal:
+ * - Elements already in or near the viewport on route mount render immediately visible
+ *   before first paint (no 0.5s wait, no double render flash, no will-change hoarding).
+ * - Elements below the fold fade in cleanly (150ms ease-out opacity) once only via a
+ *   single shared IntersectionObserver with immediate unobserve.
+ * - Zero setTimeout timers and zero visibilitychange reflow listeners on browser tab wake-up.
  */
-function Reveal({ children, className = '', staggerIndex = 0 }: RevealProps) {
+function Reveal({ children, className = '' }: RevealProps) {
   const elRef = useRef<HTMLDivElement>(null);
-  const [revealed, setRevealed] = useState<boolean>(() => prefersReducedMotion());
-  const [settled, setSettled] = useState<boolean>(() => prefersReducedMotion());
+  const [state, setState] = useState<'pending' | 'instant' | 'revealed'>(() =>
+    prefersReducedMotion() ? 'instant' : 'pending'
+  );
 
-  useEffect(() => {
-    if (revealed) return;
+  useLayoutEffect(() => {
+    if (state !== 'pending') return;
     const el = elRef.current;
     if (!el) return;
 
-    const triggerReveal = () => {
-      setRevealed(true);
-    };
-
-    if (isElementInOrAboveViewport(el)) {
-      triggerReveal();
+    if (isNearOrAboveViewport(el)) {
+      setState('instant');
       return;
     }
 
     const observer = getSharedObserver();
     if (!observer) {
-      triggerReveal();
+      setState('instant');
       return;
     }
 
-    observerCallbacks.set(el, triggerReveal);
+    const onIntersect = () => setState('revealed');
+    observerCallbacks.set(el, onIntersect);
     observer.observe(el);
 
-    // Ensure returning from another browser tab cleanly reveals anything already in view without stutter
-    const handleVisibilityChange = () => {
-      if (!document.hidden && elRef.current && isElementInOrAboveViewport(elRef.current)) {
-        observer.unobserve(elRef.current);
-        observerCallbacks.delete(elRef.current);
-        triggerReveal();
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
     return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
       observer.unobserve(el);
       observerCallbacks.delete(el);
     };
-  }, [revealed]);
+  }, [state]);
 
-  useEffect(() => {
-    if (!revealed || settled) return;
-    const delayMs = Math.min(Math.max(0, staggerIndex), 3) * 70;
-    const timer = window.setTimeout(() => {
-      setSettled(true);
-    }, 560 + delayMs);
-    return () => window.clearTimeout(timer);
-  }, [revealed, settled, staggerIndex]);
-
-  const cappedIndex = Math.min(Math.max(0, staggerIndex), DELAY_CLASSES.length - 1);
-  const delayClass = DELAY_CLASSES[cappedIndex];
-
-  const stateClass = settled
-    ? 'reveal-settled'
-    : revealed
-    ? `reveal-item reveal-visible ${delayClass}`
-    : `reveal-item ${delayClass}`;
+  const revealClass =
+    state === 'instant'
+      ? 'reveal-instant'
+      : state === 'revealed'
+      ? 'reveal-item reveal-visible'
+      : 'reveal-item';
 
   return (
-    <div ref={elRef} className={`${stateClass} ${className}`.trim()}>
+    <div ref={elRef} className={`${revealClass} ${className}`.trim()}>
       {children}
     </div>
   );

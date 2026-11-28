@@ -114,7 +114,7 @@ const ReasonCard = memo(function ReasonCard({ item }: { item: ReasonItem }) {
       </div>
 
       <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-700">
-        <CheckCircle2 className="w-4 h-4 shrink-0 drop-shadow-xs" />
+        <CheckCircle2 className="w-4 h-4 shrink-0" />
         <span>One-to-One Tuition</span>
       </div>
     </div>
@@ -140,7 +140,7 @@ function WhyChooseUs() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-amber-700 hover:text-amber-800 font-bold transition-colors duration-200"
             >
-              <Star className="w-4 h-4 fill-amber-500 text-amber-500 drop-shadow-xs" />
+              <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
               <span>5-Star Rating on Google</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>

@@ -1,4 +1,4 @@
-import React, { memo, useState, useCallback } from 'react';
+import React, { memo, useState, useCallback, useRef, useEffect } from 'react';
 import { Phone, Mail, Send, CheckCircle2, ExternalLink, MapPin, Navigation } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import InstagramIcon from '../components/InstagramIcon';
@@ -140,6 +140,15 @@ function Contact() {
   const [duration, setDuration] = useState<'1hr' | '2hr'>('2hr');
   const [pickupAddress, setPickupAddress] = useState('');
   const [selectedZone, setSelectedZone] = useState<'North Manchester' | 'South Manchester'>('North Manchester');
+  const submitTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current !== null) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   const handlePostcodeVerified = useCallback((value: string, zoneLabel: string) => {
     setPickupAddress(value);
@@ -151,9 +160,13 @@ function Contact() {
   const handleSubmit = useCallback((e: React.FormEvent) => {
     e.preventDefault();
     setFormStatus('submitting');
-    setTimeout(() => {
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+    }
+    submitTimerRef.current = window.setTimeout(() => {
+      submitTimerRef.current = null;
       setFormStatus('success');
-    }, 500);
+    }, 300);
   }, []);
 
   const handleReset = useCallback(() => setFormStatus('idle'), []);

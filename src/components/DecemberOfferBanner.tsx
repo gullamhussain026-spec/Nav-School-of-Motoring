@@ -29,7 +29,7 @@ function DecemberOfferBanner() {
           </div>
 
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-4">
-            <span className="text-2xl sm:text-3xl font-extrabold text-amber-400 font-display drop-shadow-[0_0_12px_rgba(251,191,36,0.35)]">
+            <span className="text-2xl sm:text-3xl font-extrabold text-amber-400 font-display [text-shadow:0_0_12px_rgba(251,191,36,0.35)]">
               Call for Prices
             </span>
             <span className="text-sm font-semibold text-slate-300">
@@ -38,7 +38,7 @@ function DecemberOfferBanner() {
           </div>
 
           <div className="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-4">
-            <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5 drop-shadow-[0_0_6px_rgba(251,191,36,0.45)]" />
+            <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
             <p>
               <strong className="text-white">Payment Terms:</strong> Full payment must be made on the first lesson, or can be paid in advance prior to your lesson or booking.
             </p>

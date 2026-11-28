@@ -1,4 +1,4 @@
-import React, { memo, useState, useMemo, useCallback } from 'react';
+import React, { memo, useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { Star, MessageSquareQuote, ExternalLink, Navigation } from 'lucide-react';
 import InstagramIcon from '../components/InstagramIcon';
 import Reveal from '../components/Reveal';
@@ -84,7 +84,7 @@ const TestimonialCard = memo(function TestimonialCard({ review }: { review: Test
         <div className="flex justify-between items-start mb-4">
           <div className="flex text-amber-400">
             {STAR_INDICES.map((star) => (
-              <Star key={star} className="w-4 h-4 fill-current drop-shadow-xs" />
+              <Star key={star} className="w-4 h-4 fill-current" />
             ))}
           </div>
           <MessageSquareQuote className="w-5 h-5 text-slate-300" />
@@ -119,15 +119,28 @@ const TestimonialCard = memo(function TestimonialCard({ review }: { review: Test
 function Reviews() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
   const [selectedRating, setSelectedRating] = useState(5);
+  const submitTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current !== null) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   const testimonialsList = useMemo(() => TESTIMONIALS, []);
 
   const handleSubmit = useCallback((e: React.FormEvent) => {
     e.preventDefault();
     setFormStatus('submitting');
-    setTimeout(() => {
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+    }
+    submitTimerRef.current = window.setTimeout(() => {
+      submitTimerRef.current = null;
       setFormStatus('success');
-    }, 600);
+    }, 300);
   }, []);
 
   const handleResetForm = useCallback(() => {
@@ -151,7 +164,7 @@ function Reviews() {
                 <div className="text-4xl sm:text-5xl font-extrabold text-slate-950 font-display tabular-nums">5.0</div>
                 <div className="flex text-amber-400">
                   {STAR_INDICES.map((star) => (
-                    <Star key={star} className="w-6 h-6 sm:w-7 sm:h-7 fill-current drop-shadow-xs" />
+                    <Star key={star} className="w-6 h-6 sm:w-7 sm:h-7 fill-current" />
                   ))}
                 </div>
               </div>

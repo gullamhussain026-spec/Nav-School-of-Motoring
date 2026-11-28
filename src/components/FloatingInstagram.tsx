@@ -12,7 +12,7 @@ function FloatingInstagram() {
       title="Follow Nav School of Motoring on Instagram"
       aria-label="Follow Nav School of Motoring on Instagram"
     >
-      <InstagramIcon className="w-5 h-5 drop-shadow-xs" />
+      <InstagramIcon className="w-5 h-5" />
     </a>
   );
 }

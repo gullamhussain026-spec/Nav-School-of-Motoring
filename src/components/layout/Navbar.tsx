@@ -30,6 +30,8 @@ function Navbar() {
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useLayoutEffect(() => {
+    let rafId = 0;
+
     const updateIndicator = () => {
       const bar = indicatorRef.current;
       const activeEl = linkRefs.current[pathname];
@@ -45,7 +47,7 @@ function Navbar() {
         bar.style.setProperty('--nav-ind-x', `${activeEl.offsetLeft}px`);
         bar.style.setProperty('--nav-ind-scale', `${activeEl.offsetWidth}`);
         bar.style.setProperty('--nav-ind-opacity', '1');
-        requestAnimationFrame(() => {
+        rafId = requestAnimationFrame(() => {
           bar.classList.add('nav-indicator-animated');
         });
         hasMeasuredRef.current = true;
@@ -58,7 +60,10 @@ function Navbar() {
 
     updateIndicator();
     window.addEventListener('resize', updateIndicator);
-    return () => window.removeEventListener('resize', updateIndicator);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', updateIndicator);
+    };
   }, [pathname]);
 
   const handleToggleMenu = useCallback(() => {
@@ -71,8 +76,10 @@ function Navbar() {
 
   const handleLogoClick = useCallback(() => {
     setIsOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+    if (pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [pathname]);
 
   const handleOpenTerms = useCallback(() => {
     setIsOpen(false);
@@ -87,10 +94,9 @@ function Navbar() {
     <header className="sticky top-0 z-40 w-full bg-white border-b border-slate-200 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-4 lg:gap-8">
-          {/* Zone 1: Clean Single-Line Brand Wordmark with smooth scroll-to-top */}
+          {/* Zone 1: Clean Single-Line Brand Wordmark */}
           <Link
             to="/"
-            state={{ scrollBehavior: 'smooth' }}
             onClick={handleLogoClick}
             className="text-xl sm:text-2xl font-extrabold text-slate-950 tracking-tight font-display whitespace-nowrap shrink-0"
           >

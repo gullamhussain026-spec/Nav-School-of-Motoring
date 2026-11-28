@@ -9,14 +9,11 @@ function FloatingWhatsApp() {
         href={FLOATING_WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="pointer-events-auto inline-flex items-center gap-2.5 pl-3.5 pr-4 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-sm cta-glow-emerald hover-scale focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 whitespace-nowrap"
+        className="relative pointer-events-auto w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center glow-whatsapp hover-scale focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
         title="WhatsApp Us"
         aria-label="WhatsApp Us"
       >
-        <span className="relative flex items-center justify-center shrink-0">
-          <WhatsAppIcon className="w-5 h-5 fill-current drop-shadow-xs" />
-        </span>
-        <span className="leading-none">WhatsApp Us</span>
+        <WhatsAppIcon className="w-5 h-5 fill-current" />
       </a>
     </div>
   );

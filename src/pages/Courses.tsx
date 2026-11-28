@@ -200,7 +200,7 @@ const LessonCard = memo(function LessonCard({ item }: LessonCardProps) {
         <ul className="space-y-3 mb-7">
           {item.features.map((feat, i) => (
             <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5 drop-shadow-xs" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <span className="leading-snug">{feat}</span>
             </li>
           ))}
