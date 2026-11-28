@@ -160,11 +160,17 @@ function WhyChooseUs() {
       <section className="py-14 sm:py-20 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {reasonsList.map((item, idx) => (
-              <Reveal key={item.number} staggerIndex={idx % 3} className="flex">
-                <ReasonCard item={item} />
-              </Reveal>
-            ))}
+            {reasonsList.map((item, idx) =>
+              idx < 3 ? (
+                <div key={item.number} className="flex">
+                  <ReasonCard item={item} />
+                </div>
+              ) : (
+                <Reveal key={item.number} staggerIndex={idx % 3} className="flex">
+                  <ReasonCard item={item} />
+                </Reveal>
+              )
+            )}
           </div>
 
           <Reveal className="mt-14">

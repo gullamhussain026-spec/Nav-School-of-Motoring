@@ -21,10 +21,11 @@
 }
 
 :root {
-  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
+  background-color: var(--color-paper);
   scrollbar-gutter: stable;
 }
 
@@ -45,95 +46,114 @@ body {
 }
 
 /* ============================================================================
-   FAST, LIGHTWEIGHT ENTER-ONLY TRANSITIONS (150ms ease-out, zero will-change)
+   CINEMATIC GPU-ONLY ROUTE, DRAWER, SECTION & MODAL TRANSITIONS (unhurried glide)
+   Only animates transform + opacity; will-change scoped strictly to active motion
    ============================================================================ */
 
 @keyframes pageEnter {
   from {
     opacity: 0;
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-page-enter {
-  animation: pageEnter 150ms ease-out backwards;
+  will-change: transform, opacity;
+  animation: pageEnter 420ms var(--ease-cinematic) both;
+}
+
+.animate-page-settled {
+  will-change: auto;
 }
 
 @keyframes drawerEnter {
   from {
     opacity: 0;
+    transform: translate3d(0, -8px, 0);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-drawer-enter {
-  animation: drawerEnter 150ms ease-out backwards;
+  animation: drawerEnter 320ms var(--ease-cinematic) both;
 }
 
 @keyframes sectionFade {
   from {
     opacity: 0;
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-section-fade {
-  animation: sectionFade 150ms ease-out backwards;
+  animation: sectionFade 340ms var(--ease-cinematic) both;
 }
 
 @keyframes modalEnter {
   from {
     opacity: 0;
-    transform: scale3d(0.985, 0.985, 1);
+    transform: translate3d(0, 10px, 0) scale3d(0.98, 0.98, 1);
   }
   to {
     opacity: 1;
-    transform: scale3d(1, 1, 1);
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
   }
 }
 
 .animate-modal-enter {
-  animation: modalEnter 150ms ease-out backwards;
+  animation: modalEnter 340ms var(--ease-cinematic) both;
 }
 
 /* ============================================================================
-   ONCE-ONLY BELOW-THE-FOLD REVEAL (150ms ease-out opacity only, zero lag)
+   ONCE-ONLY SCROLL REVEAL (480ms cinematic ease-out, subtle 16px slide, 70ms cap)
    ============================================================================ */
 
 .reveal-item {
   opacity: 0;
-  transition: opacity 150ms ease-out;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 480ms var(--ease-cinematic),
+    transform 480ms var(--ease-cinematic);
 }
 
 .reveal-visible {
   opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
 }
 
+.reveal-settled,
 .reveal-instant {
   opacity: 1;
+  transform: none;
+  will-change: auto;
 }
 
-/* ============================================================================
-   GPU-COMPOSITED NAVBAR INDICATOR (transform + opacity only, zero will-change)
-   ============================================================================ */
-
-.nav-active-indicator {
-  width: 1px;
-  transform-origin: left center;
-  opacity: var(--nav-ind-opacity, 0);
-  transform: translate3d(var(--nav-ind-x, 0px), 0, 0) scaleX(var(--nav-ind-scale, 0));
+.reveal-delay-0 {
+  transition-delay: 0ms;
 }
 
-.nav-indicator-animated {
-  transition:
-    transform 180ms ease-out,
-    opacity 150ms ease-out;
+.reveal-delay-1 {
+  transition-delay: 70ms;
+}
+
+.reveal-delay-2 {
+  transition-delay: 140ms;
+}
+
+.reveal-delay-3 {
+  transition-delay: 210ms;
 }
 
 /* ============================================================================
@@ -223,14 +243,16 @@ body {
   .animate-section-fade,
   .animate-modal-enter {
     animation: none;
+    will-change: auto;
   }
 
   .reveal-item {
     opacity: 1;
+    transform: none;
     transition: none;
+    will-change: auto;
   }
 
-  .nav-indicator-animated,
   .hover-lift,
   .hover-scale,
   .hover-zoom,

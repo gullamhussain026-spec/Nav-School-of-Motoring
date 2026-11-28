@@ -131,15 +131,15 @@ function Faq() {
   return (
     <div className="bg-white min-h-screen overflow-x-clip">
       {/* Header */}
-      <div className="bg-slate-950 py-16 sm:py-20 border-b border-slate-900">
+      <div className="py-14 sm:py-20 border-b border-slate-200/80">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs sm:text-sm font-semibold text-blue-400 mb-3">
+          <p className="text-xs sm:text-sm font-semibold text-slate-500 mb-3">
             {SCHOOL_NAME} · Knowledge &amp; Questions
           </p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 font-display text-balance">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-950 tracking-tight mb-4 font-display text-balance">
             Frequently Asked Questions
           </h1>
-          <p className="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-2xl mx-auto">
             Everything you need to know about our manual and automatic lessons, 48-hour cancellation policy, December Special Offer, and one-to-one tuition.
           </p>
         </div>
@@ -148,16 +148,26 @@ function Faq() {
       {/* FAQ Content */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div className="space-y-4 mb-16">
-          {faqsList.map((faq, idx) => (
-            <Reveal key={faq.id} staggerIndex={idx % 3}>
+          {faqsList.map((faq, idx) =>
+            idx < 3 ? (
               <FaqItem
+                key={faq.id}
                 faq={faq}
                 isOpen={openFaqId === faq.id}
                 onToggle={handleToggleFaq}
                 onOpenTerms={handleOpenTerms}
               />
-            </Reveal>
-          ))}
+            ) : (
+              <Reveal key={faq.id} staggerIndex={idx % 3}>
+                <FaqItem
+                  faq={faq}
+                  isOpen={openFaqId === faq.id}
+                  onToggle={handleToggleFaq}
+                  onOpenTerms={handleOpenTerms}
+                />
+              </Reveal>
+            )
+          )}
         </div>
 
         {/* Still Have Questions CTA */}

@@ -1,4 +1,4 @@
-export const GOOGLE_MAPS_LOCATION_URL = "https://share.google/61pEKq9QUDHRCKB4Z";
+export const GOOGLE_MAPS_LOCATION_URL = "https://www.google.com/maps/place/Nav+School+of+Motoring/data=!4m2!3m1!1s0x0:0x7017fb6a8768b66b?sa=X&ved=1t:2428&ictx=111";
 export const GOOGLE_PROFILE_URL = "https://www.google.com/search?sca_esv=6e02f9eb381b40e6&biw=430&bih=675&kgmid=%2Fg%2F11gtcwhw3q&q=Nav%20School%20of%20Motoring&shem=rimspwouoe&shndl=30&source=sh%2Fx%2Floc%2Fact%2Fm4%2F3#lrd=0x487bb191579305cb:0x7017fb6a8768b66b,1,,,,";
 export const INSTAGRAM_URL = "https://www.instagram.com/nav_schoolofmotoring/?utm_source=ig_web_button_share_sheet&cplk=ZDNlZDc0MzIxNw==";
 export const REFERENCE_URL = "https://www.l-team-driving.co.uk/";

@@ -1,4 +1,4 @@
-import React, { memo, useState, useMemo, useCallback } from 'react';
+import React, { memo, useState, useMemo, useCallback, useRef } from 'react';
 import { MapPin, CheckCircle2, Search, Phone, ArrowRight } from 'lucide-react';
 import { PHONE_HREF, PHONE_NUMBER } from '../constants/links';
 
@@ -110,12 +110,48 @@ function PostcodeChecker({ onPostcodeVerified, className = '' }: PostcodeChecker
   const [activeZone, setActiveZone] = useState<CoverageZone>('north');
   const [postcodeInput, setPostcodeInput] = useState('');
   const [checkedQuery, setCheckedQuery] = useState('');
+  const zonePanelRef = useRef<HTMLDivElement>(null);
 
   const zoneInfo = useMemo(() => ZONE_DATA[activeZone], [activeZone]);
   const checkResult = useMemo(() => evaluatePostcode(checkedQuery), [checkedQuery]);
 
-  const handleSelectNorth = useCallback(() => setActiveZone('north'), []);
-  const handleSelectSouth = useCallback(() => setActiveZone('south'), []);
+  const animateZoneSwitch = useCallback((direction: 'left' | 'right') => {
+    const el = zonePanelRef.current;
+    if (!el || typeof el.animate !== 'function') return;
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    el.getAnimations().forEach((anim) => anim.cancel());
+    const offset = direction === 'right' ? 12 : -12;
+    el.animate(
+      [
+        { opacity: 0, transform: `translate3d(${offset}px, 0, 0)` },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+      ],
+      {
+        duration: 360,
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+      }
+    );
+  }, []);
+
+  const handleSelectNorth = useCallback(() => {
+    setActiveZone((prev) => {
+      if (prev !== 'north') animateZoneSwitch('left');
+      return 'north';
+    });
+  }, [animateZoneSwitch]);
+
+  const handleSelectSouth = useCallback(() => {
+    setActiveZone((prev) => {
+      if (prev !== 'south') animateZoneSwitch('right');
+      return 'south';
+    });
+  }, [animateZoneSwitch]);
 
   const handleCheckSubmit = useCallback(
     (e: React.FormEvent) => {
@@ -244,7 +280,7 @@ function PostcodeChecker({ onPostcodeVerified, className = '' }: PostcodeChecker
       )}
 
       {/* Selected Zone Area Details */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4">
+      <div ref={zonePanelRef} className="bg-white rounded-xl border border-slate-200 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <span className="text-xs font-bold text-slate-900">{zoneInfo.label} Coverage</span>
           <span className="text-[11px] font-medium text-slate-500 tabular-nums">

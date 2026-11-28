@@ -79,9 +79,9 @@ function Location() {
 
       {/* Main Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <Reveal className="mb-10">
+        <div className="mb-10">
           <PostcodeChecker />
-        </Reveal>
+        </div>
         <div className="grid lg:grid-cols-3 gap-7 lg:items-stretch">
           {/* Main Map Card */}
           <Reveal className="lg:col-span-2 flex">

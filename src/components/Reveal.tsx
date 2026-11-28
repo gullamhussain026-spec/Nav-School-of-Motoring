@@ -1,4 +1,12 @@
-import { memo, useLayoutEffect, useRef, useState, ReactNode } from 'react';
+import {
+  memo,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type TransitionEvent
+} from 'react';
 
 type RevealCallback = () => void;
 
@@ -31,19 +39,26 @@ function getSharedObserver(): IntersectionObserver | null {
         }
       },
       {
-        threshold: 0.01,
-        rootMargin: '80px 0px 80px 0px'
+        threshold: 0.05,
+        rootMargin: '0px 0px -24px 0px'
       }
     );
   }
   return sharedObserver;
 }
 
-function isNearOrAboveViewport(el: Element): boolean {
+function isAlreadyInViewport(el: Element): boolean {
   const rect = el.getBoundingClientRect();
   const vh = window.innerHeight || document.documentElement.clientHeight;
-  return rect.top < vh + 80;
+  return rect.top < vh + 48;
 }
+
+const DELAY_CLASSES = [
+  'reveal-delay-0',
+  'reveal-delay-1',
+  'reveal-delay-2',
+  'reveal-delay-3'
+] as const;
 
 interface RevealProps {
   children: ReactNode;
@@ -52,17 +67,17 @@ interface RevealProps {
 }
 
 /**
- * Zero-lag once-only reveal:
- * - Elements already in or near the viewport on route mount render immediately visible
- *   before first paint (no 0.5s wait, no double render flash, no will-change hoarding).
- * - Elements below the fold fade in cleanly (150ms ease-out opacity) once only via a
- *   single shared IntersectionObserver with immediate unobserve.
- * - Zero setTimeout timers and zero visibilitychange reflow listeners on browser tab wake-up.
+ * 60fps once-only scroll reveal (480ms cubic-bezier(0.22, 1, 0.36, 1), 16px slide + opacity):
+ * - Content already in the viewport on route mount shows immediately (zero delay on tab switch).
+ * - Below-the-fold sections reveal ONCE ONLY with capped 70ms stagger (0/70/140/210ms) and
+ *   immediately unobserve so browser tab switching never replays, flickers, or hides content.
+ * - Scopes will-change strictly to the active transition and releases via onTransitionEnd
+ *   (zero setTimeout timers, zero visibilitychange reflow listeners).
  */
-function Reveal({ children, className = '' }: RevealProps) {
+function Reveal({ children, className = '', staggerIndex = 0 }: RevealProps) {
   const elRef = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<'pending' | 'instant' | 'revealed'>(() =>
-    prefersReducedMotion() ? 'instant' : 'pending'
+  const [state, setState] = useState<'pending' | 'revealing' | 'settled'>(() =>
+    prefersReducedMotion() ? 'settled' : 'pending'
   );
 
   useLayoutEffect(() => {
@@ -70,18 +85,18 @@ function Reveal({ children, className = '' }: RevealProps) {
     const el = elRef.current;
     if (!el) return;
 
-    if (isNearOrAboveViewport(el)) {
-      setState('instant');
+    if (isAlreadyInViewport(el)) {
+      setState('settled');
       return;
     }
 
     const observer = getSharedObserver();
     if (!observer) {
-      setState('instant');
+      setState('settled');
       return;
     }
 
-    const onIntersect = () => setState('revealed');
+    const onIntersect = () => setState('revealing');
     observerCallbacks.set(el, onIntersect);
     observer.observe(el);
 
@@ -91,15 +106,31 @@ function Reveal({ children, className = '' }: RevealProps) {
     };
   }, [state]);
 
+  const handleTransitionEnd = useCallback(
+    (e: TransitionEvent<HTMLDivElement>) => {
+      if (state === 'revealing' && e.target === e.currentTarget && e.propertyName === 'opacity') {
+        setState('settled');
+      }
+    },
+    [state]
+  );
+
+  const cappedIndex = Math.min(Math.max(0, staggerIndex), DELAY_CLASSES.length - 1);
+  const delayClass = DELAY_CLASSES[cappedIndex];
+
   const revealClass =
-    state === 'instant'
-      ? 'reveal-instant'
-      : state === 'revealed'
-      ? 'reveal-item reveal-visible'
-      : 'reveal-item';
+    state === 'settled'
+      ? 'reveal-settled'
+      : state === 'revealing'
+      ? `reveal-item reveal-visible ${delayClass}`
+      : `reveal-item ${delayClass}`;
 
   return (
-    <div ref={elRef} className={`${revealClass} ${className}`.trim()}>
+    <div
+      ref={elRef}
+      className={`${revealClass} ${className}`.trim()}
+      onTransitionEnd={handleTransitionEnd}
+    >
       {children}
     </div>
   );

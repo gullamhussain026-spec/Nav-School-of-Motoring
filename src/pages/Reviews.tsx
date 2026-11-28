@@ -210,11 +210,17 @@ function Reviews() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7 mb-16">
-          {testimonialsList.map((review, idx) => (
-            <Reveal key={review.id} staggerIndex={idx % 3} className="flex">
-              <TestimonialCard review={review} />
-            </Reveal>
-          ))}
+          {testimonialsList.map((review, idx) =>
+            idx < 3 ? (
+              <div key={review.id} className="flex">
+                <TestimonialCard review={review} />
+              </div>
+            ) : (
+              <Reveal key={review.id} staggerIndex={idx % 3} className="flex">
+                <TestimonialCard review={review} />
+              </Reveal>
+            )
+          )}
         </div>
 
         {/* Leave a Review Section */}

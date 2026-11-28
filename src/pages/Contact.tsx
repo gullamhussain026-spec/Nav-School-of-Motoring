@@ -176,26 +176,26 @@ function Contact() {
   return (
     <div className="bg-white min-h-screen overflow-x-clip">
       {/* Header */}
-      <div className="bg-slate-950 py-16 sm:py-20 border-b border-slate-900">
+      <div className="py-14 sm:py-20 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs sm:text-sm font-semibold text-blue-400 mb-3">
+          <p className="text-xs sm:text-sm font-semibold text-slate-500 mb-3">
             {SCHOOL_NAME} · Bookings &amp; Location
           </p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 font-display text-balance">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-950 tracking-tight mb-4 font-display text-balance">
             Get in Touch with Nav
           </h1>
-          <p className="text-base sm:text-lg lg:text-xl text-slate-300 max-w-3xl mx-auto">
-            We provide <strong className="text-white">manual and automatic lessons</strong> with flexible{' '}
-            <strong className="text-white">1-hour, 2-hour, and block booking lessons</strong>. We only provide one-to-one tuition, and we pick you up from your home address and drop you off at your home address.
+          <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-3xl mx-auto">
+            We provide <strong className="text-slate-900">manual and automatic lessons</strong> with flexible{' '}
+            <strong className="text-slate-900">1-hour, 2-hour, and block booking lessons</strong>. We only provide one-to-one tuition, and we pick you up from your home address and drop you off at your home address.
           </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
         {/* Postcode & North/South Manchester Coverage Checker */}
-        <Reveal className="mb-8">
+        <div className="mb-8">
           <PostcodeChecker onPostcodeVerified={handlePostcodeVerified} />
-        </Reveal>
+        </div>
 
         <Reveal className="mb-10">
           <CancellationPolicyCard />

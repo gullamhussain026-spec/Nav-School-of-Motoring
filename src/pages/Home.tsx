@@ -134,6 +134,8 @@ const STUDENT_PASSES: readonly StudentPass[] = [
   }
 ];
 
+export const STUDENT_PASS_IMAGE_URLS: readonly string[] = STUDENT_PASSES.map((p) => p.image);
+
 const HOME_LESSON_OPTIONS: readonly HomeLessonOption[] = [
   {
     id: 'home-1hr',
@@ -257,7 +259,7 @@ const StudentPassCard = memo(function StudentPassCard({
       onClick={handleClick}
       className="w-full max-w-[340px] mx-auto text-left bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:border-blue-300 transition-colors duration-200 hover-lift cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 flex flex-col"
     >
-      <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-slate-100">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
         {!isImageFailed ? (
           <img
             src={pass.image}
@@ -267,7 +269,7 @@ const StudentPassCard = memo(function StudentPassCard({
             referrerPolicy="no-referrer"
             onError={handleError}
             className="w-full h-full object-cover object-[50%_20%] hover-zoom"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         ) : (

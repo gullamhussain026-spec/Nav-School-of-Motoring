@@ -1,4 +1,4 @@
-import { memo, useState, useCallback, useRef, useLayoutEffect } from 'react';
+import { memo, useState, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, PhoneCall, MapPin, ExternalLink, Mail } from 'lucide-react';
 import InstagramIcon from '../InstagramIcon';
@@ -25,46 +25,6 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const { pathname } = useLocation();
-  const indicatorRef = useRef<HTMLSpanElement>(null);
-  const hasMeasuredRef = useRef(false);
-  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-
-  useLayoutEffect(() => {
-    let rafId = 0;
-
-    const updateIndicator = () => {
-      const bar = indicatorRef.current;
-      const activeEl = linkRefs.current[pathname];
-      if (!bar) return;
-
-      if (!activeEl || activeEl.offsetWidth === 0) {
-        bar.style.setProperty('--nav-ind-opacity', '0');
-        return;
-      }
-
-      if (!hasMeasuredRef.current) {
-        bar.classList.remove('nav-indicator-animated');
-        bar.style.setProperty('--nav-ind-x', `${activeEl.offsetLeft}px`);
-        bar.style.setProperty('--nav-ind-scale', `${activeEl.offsetWidth}`);
-        bar.style.setProperty('--nav-ind-opacity', '1');
-        rafId = requestAnimationFrame(() => {
-          bar.classList.add('nav-indicator-animated');
-        });
-        hasMeasuredRef.current = true;
-      } else {
-        bar.style.setProperty('--nav-ind-x', `${activeEl.offsetLeft}px`);
-        bar.style.setProperty('--nav-ind-scale', `${activeEl.offsetWidth}`);
-        bar.style.setProperty('--nav-ind-opacity', '1');
-      }
-    };
-
-    updateIndicator();
-    window.addEventListener('resize', updateIndicator);
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', updateIndicator);
-    };
-  }, [pathname]);
 
   const handleToggleMenu = useCallback(() => {
     setIsOpen((prev) => !prev);
@@ -103,19 +63,16 @@ function Navbar() {
             Nav School of <span className="text-blue-600">Motoring</span>
           </Link>
 
-          {/* Zone 2: Clean Single-Line Navigation Links (Desktop) with silky sliding indicator */}
+          {/* Zone 2: Clean Single-Line Navigation Links (Desktop) */}
           <nav
             aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-7 relative"
+            className="hidden lg:flex items-center gap-7"
           >
             {NAVIGATION_ITEMS.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.name}
-                  ref={(el) => {
-                    linkRefs.current[item.href] = el;
-                  }}
                   to={item.href}
                   className={`text-sm font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 py-1.5 ${
                     active
@@ -127,11 +84,6 @@ function Navbar() {
                 </Link>
               );
             })}
-            <span
-              ref={indicatorRef}
-              aria-hidden="true"
-              className="nav-active-indicator pointer-events-none absolute bottom-0 left-0 h-0.5 rounded-full bg-blue-600"
-            />
           </nav>
 
           {/* Zone 3: Single Primary Action (Desktop) + Tablet/Mobile Controls */}
