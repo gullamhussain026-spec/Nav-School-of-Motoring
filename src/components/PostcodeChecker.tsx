@@ -126,15 +126,15 @@ function PostcodeChecker({ onPostcodeVerified, className = '' }: PostcodeChecker
       return;
     }
     el.getAnimations().forEach((anim) => anim.cancel());
-    const offset = direction === 'right' ? 12 : -12;
+    const offset = direction === 'right' ? 10 : -10;
     el.animate(
       [
         { opacity: 0, transform: `translate3d(${offset}px, 0, 0)` },
         { opacity: 1, transform: 'translate3d(0, 0, 0)' }
       ],
       {
-        duration: 360,
-        easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+        duration: 320,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
       }
     );
   }, []);

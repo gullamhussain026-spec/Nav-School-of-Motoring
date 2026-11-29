@@ -369,6 +369,7 @@ const StudentPassModal = memo(function StudentPassModal({
       aria-modal="true"
     >
       <div
+        data-lenis-prevent
         className="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-modal-enter"
         onClick={(e) => e.stopPropagation()}
       >

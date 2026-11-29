@@ -1,9 +1,10 @@
 import { memo, useState, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Car, Phone, Mail, MapPin, ExternalLink, Navigation, ShieldCheck } from 'lucide-react';
 import InstagramIcon from '../InstagramIcon';
 import WhatsAppIcon from '../WhatsAppIcon';
 import TermsModal from '../TermsModal';
+import { useSmoothScroll } from '../SmoothScrollProvider';
 import {
   GOOGLE_MAPS_LOCATION_URL,
   INSTAGRAM_URL,
@@ -18,9 +19,16 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 function Footer() {
   const [showTermsModal, setShowTermsModal] = useState(false);
+  const { pathname } = useLocation();
+  const { scrollToTop } = useSmoothScroll();
 
   const handleOpenTerms = useCallback(() => setShowTermsModal(true), []);
   const handleCloseTerms = useCallback(() => setShowTermsModal(false), []);
+  const handleBrandClick = useCallback(() => {
+    if (pathname === '/') {
+      scrollToTop(false);
+    }
+  }, [pathname, scrollToTop]);
 
   return (
     <footer className="bg-slate-950 border-t border-slate-900 text-white">
@@ -30,7 +38,7 @@ function Footer() {
           <div className="md:col-span-1">
             <Link
               to="/"
-              onClick={() => window.scrollTo(0, 0)}
+              onClick={handleBrandClick}
               className="flex items-center gap-2.5 mb-4 group"
             >
               <div className="bg-blue-600 text-white p-2.5 rounded-xl group-hover:bg-blue-500 transition-colors duration-200 cta-glow-blue">

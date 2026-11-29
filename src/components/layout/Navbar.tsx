@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, PhoneCall, MapPin, ExternalLink, Mail } from 'lucide-react';
 import InstagramIcon from '../InstagramIcon';
 import TermsModal from '../TermsModal';
+import { useSmoothScroll } from '../SmoothScrollProvider';
 import {
   EMAIL_ADDRESS,
   GOOGLE_MAPS_LOCATION_URL,
@@ -25,6 +26,7 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const { pathname } = useLocation();
+  const { scrollToTop } = useSmoothScroll();
 
   const handleToggleMenu = useCallback(() => {
     setIsOpen((prev) => !prev);
@@ -37,9 +39,9 @@ function Navbar() {
   const handleLogoClick = useCallback(() => {
     setIsOpen(false);
     if (pathname === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToTop(false);
     }
-  }, [pathname]);
+  }, [pathname, scrollToTop]);
 
   const handleOpenTerms = useCallback(() => {
     setIsOpen(false);
@@ -115,7 +117,10 @@ function Navbar() {
 
       {/* Mobile & Tablet Navigation Drawer */}
       {isOpen && (
-        <div className="lg:hidden border-b border-slate-200 bg-white shadow-lg animate-drawer-enter">
+        <div
+          data-lenis-prevent
+          className="lg:hidden border-b border-slate-200 bg-white shadow-lg animate-drawer-enter"
+        >
           <div className="px-4 pt-3 pb-5 space-y-1.5 max-h-[80vh] overflow-y-auto">
             {NAVIGATION_ITEMS.map((item) => {
               const active = pathname === item.href;

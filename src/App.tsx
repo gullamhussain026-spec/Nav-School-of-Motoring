@@ -7,6 +7,7 @@ import { memo, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/ScrollToTop';
+import SmoothScrollProvider from './components/SmoothScrollProvider';
 import Home, { STUDENT_PASS_IMAGE_URLS } from './pages/Home';
 import Courses from './pages/Courses';
 import WhyChooseUs from './pages/WhyChooseUs';
@@ -42,10 +43,12 @@ export default function App() {
 
   return (
     <Router>
-      <ScrollToTop />
-      <Layout>
-        <AppRoutes />
-      </Layout>
+      <SmoothScrollProvider>
+        <ScrollToTop />
+        <Layout>
+          <AppRoutes />
+        </Layout>
+      </SmoothScrollProvider>
     </Router>
   );
 }
