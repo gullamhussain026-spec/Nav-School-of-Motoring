@@ -173,6 +173,7 @@ function Footer() {
           <div className="flex flex-wrap items-center gap-6">
             <button
               type="button"
+              data-nosnippet=""
               onClick={handleOpenTerms}
               className="hover:text-slate-300 transition-colors cursor-pointer"
             >

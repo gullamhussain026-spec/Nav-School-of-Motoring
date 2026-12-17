@@ -6,6 +6,7 @@
 import { memo, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
+import RouteSeo from './components/RouteSeo';
 import ScrollToTop from './components/ScrollToTop';
 import SmoothScrollProvider from './components/SmoothScrollProvider';
 import Home, { STUDENT_PASS_IMAGE_URLS } from './pages/Home';
@@ -43,6 +44,7 @@ export default function App() {
 
   return (
     <Router>
+      <RouteSeo />
       <SmoothScrollProvider>
         <ScrollToTop />
         <Layout>

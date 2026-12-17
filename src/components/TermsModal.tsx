@@ -21,6 +21,7 @@ function TermsModal({ isOpen, onClose }: TermsModalProps) {
 
   return (
     <div
+      data-nosnippet=""
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70"
       onClick={onClose}
       role="dialog"

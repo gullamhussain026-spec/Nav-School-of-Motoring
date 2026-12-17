@@ -16,6 +16,7 @@ function CancellationPolicyCard({ className = '' }: CancellationPolicyCardProps)
   return (
     <>
       <div
+        data-nosnippet=""
         className={`w-full rounded-2xl bg-slate-50 border border-slate-200 shadow-sm p-6 sm:p-7 ${className}`}
       >
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">

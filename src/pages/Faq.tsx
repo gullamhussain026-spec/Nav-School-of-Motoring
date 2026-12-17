@@ -78,7 +78,10 @@ const FaqItem = memo(function FaqItem({
   const handleToggle = useCallback(() => onToggle(faq.id), [onToggle, faq.id]);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs transition-colors duration-200 overflow-hidden">
+    <div
+      data-nosnippet={faq.id === 'faq-cancel' ? '' : undefined}
+      className="bg-white rounded-2xl border border-slate-200 shadow-xs transition-colors duration-200 overflow-hidden"
+    >
       <button
         type="button"
         onClick={handleToggle}
@@ -140,7 +143,8 @@ function Faq() {
             Frequently Asked Questions
           </h1>
           <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-2xl mx-auto">
-            Everything you need to know about our manual and automatic lessons, 48-hour cancellation policy, December Special Offer, and one-to-one tuition.
+            Everything you need to know about our manual and automatic lessons,{' '}
+            <span data-nosnippet="">48-hour cancellation policy</span>, December Special Offer, and one-to-one tuition.
           </p>
         </div>
       </div>

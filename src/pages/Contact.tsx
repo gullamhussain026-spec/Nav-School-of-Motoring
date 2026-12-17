@@ -379,7 +379,7 @@ function Contact() {
                 </div>
 
                 <div className="pt-2">
-                  <label className="flex items-start gap-3 cursor-pointer">
+                  <label data-nosnippet="" className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       required

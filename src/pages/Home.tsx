@@ -33,6 +33,7 @@ interface StudentPass {
   lessonType: string;
   rating: number;
   image: string;
+  imageAlt: string;
   caption: string;
   fullReview: string;
 }
@@ -104,6 +105,8 @@ const STUDENT_PASSES: readonly StudentPass[] = [
     rating: 5,
     image:
       'https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R6K7lczWYBqqAtKKBBNT35KPzPKmFdYrsWK9kedfHKbenK03-RERZBYIv12z4a7NHB0P7l0OnPxZCrQLh6QWiTYfP78lc9AmAxkhAQoBctmHt0VxBySDPNK9WDdSKeUel-etj1=s1360-w1360-h1020-rw',
+    imageAlt:
+      'Manual driving lessons in Cheetham Hill, Manchester — Shawna celebrating a first-time driving test pass with Nav School of Motoring',
     caption: 'Passed first time in Manchester after calm, structured one-to-one lessons.',
     fullReview:
       'I cannot thank Nav School of Motoring enough! From my very first lesson I felt calm, supported, and never rushed. Everything from tricky Manchester roundabouts to parallel parking was broken down clearly step by step. Being picked up and dropped off right at my home address made fitting lessons around work so easy, and passing my driving test first time still feels amazing. Highly recommend to anyone learning to drive!'
@@ -116,6 +119,8 @@ const STUDENT_PASSES: readonly StudentPass[] = [
     rating: 5,
     image:
       'https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RRx8b6N9FBsznp00Ra0BUaytwCMxH5_pRu5Z6sjyv6_BYXQ1pFJxgSx5aDnonT_mnnV8LnMiqUkMgh3HcoZVPmZzsG19awXKwhusKmiz_R5Fy3Iyqq9D1L1XETw-PGKnN87z-iaA=s1360-w1360-h1020-rw',
+    imageAlt:
+      'Automatic driving lessons in North Manchester — Charles celebrating a confident driving test pass with Nav School of Motoring',
     caption: 'Overcame driving nerves and passed with confidence thanks to patient coaching.',
     fullReview:
       'I started as a very nervous beginner and genuinely doubted whether I would ever feel comfortable behind the wheel. My instructor was endlessly patient, encouraging, and always explained things calmly whenever I made a mistake. Every single lesson was strictly one-to-one and focused on building real road confidence. By test day I felt completely ready and passed with only 2 minors—truly the best driving school in Manchester!'
@@ -128,6 +133,8 @@ const STUDENT_PASSES: readonly StudentPass[] = [
     rating: 5,
     image:
       'https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q4MHQcV64nmdwlWVYnTsdGfJovbrYyBho7G-42F0dlIYU13NZYdK6L_bIf-RIwFfymO36mutl39CYxVov1iUvelsXbCHnVQE_i6P8S91DFN2l77kGU5utPtfDANaeW9c-Tro6hLg=s1360-w1360-h1020-rw',
+    imageAlt:
+      'Manual and automatic driving lessons in Cheetham Hill, Manchester — Alex celebrating a test pass with Nav School of Motoring',
     caption: 'Consistent 2-hour sessions built strong habits and delivered a smooth pass.',
     fullReview:
       'Brilliant experience from start to finish with Nav School of Motoring! Taking 2-hour lessons helped me make fast, steady progress every week, and we practised all the local junctions and real test-style drives until everything felt second nature. Always punctual with home address pick-up and drop-off, clean modern dual-control car, and genuinely cares about getting pupils safely on the road. Five stars all the way!'
@@ -263,7 +270,7 @@ const StudentPassCard = memo(function StudentPassCard({
         {!isImageFailed ? (
           <img
             src={pass.image}
-            alt={`${pass.reviewer} celebrating ${pass.name.toLowerCase()} in Manchester with Nav School of Motoring`}
+            alt={pass.imageAlt}
             width={680}
             height={510}
             referrerPolicy="no-referrer"
@@ -385,7 +392,7 @@ const StudentPassModal = memo(function StudentPassModal({
         <div className="relative h-64 sm:h-72 w-full bg-slate-950 flex items-center justify-center p-2">
           <img
             src={student.image}
-            alt={`${student.reviewer} celebrating ${student.name.toLowerCase()} in Manchester with Nav School of Motoring`}
+            alt={student.imageAlt}
             width={1360}
             height={1020}
             referrerPolicy="no-referrer"
@@ -516,7 +523,7 @@ function Home() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight mb-6 font-display leading-[1.08] text-balance">
-              Pass Your Driving Test First Time with{' '}
+              Driving School in Manchester — Pass with{' '}
               <span className="text-blue-600">Confidence</span>
             </h1>
 
@@ -710,11 +717,22 @@ function Home() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-slate-950 font-display">
-                    Areas Covered
+                    Areas We Cover
                   </h3>
                   <p className="text-sm text-slate-600 mt-0.5">
                     We cover North Manchester and South Manchester. We pick you up from your home address and drop you off at your home address.
                   </p>
+                  <ul className="flex flex-wrap items-center gap-2 mt-3">
+                    {['North Manchester', 'South Manchester', 'Cheetham Hill', 'Crumpsall', 'Prestwich'].map((area) => (
+                      <li
+                        key={area}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200/90"
+                      >
+                        <MapPin className="w-3 h-3 text-blue-600 shrink-0" />
+                        <span>{area}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
