@@ -46,9 +46,9 @@ function TermsModal({ isOpen, onClose }: TermsModalProps) {
             <FileText className="w-5 h-5" />
           </div>
           <div>
-            <h3 id="terms-modal-title" className="text-xl sm:text-2xl font-extrabold text-slate-950 font-display">
+            <h2 id="terms-modal-title" className="text-xl sm:text-2xl font-extrabold text-slate-950 font-display">
               Terms &amp; Conditions
-            </h3>
+            </h2>
             <p className="text-xs text-blue-700 font-semibold">{SCHOOL_NAME} · Pupil Agreement</p>
           </div>
         </div>
@@ -57,9 +57,9 @@ function TermsModal({ isOpen, onClose }: TermsModalProps) {
           <div className="flex items-start gap-3">
             <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
             <div>
-              <h4 className="text-sm sm:text-base font-bold text-amber-950 mb-1.5">
+              <h3 className="text-sm sm:text-base font-bold text-amber-950 mb-1.5">
                 48-Hour Cancellation Policy — Please Read Carefully
-              </h4>
+              </h3>
               <p className="text-amber-900 text-sm leading-relaxed mb-3">
                 You can cancel as long as you let me know a minimum of <strong>48 hours earlier with no charge</strong>, so at least I can give the slot to someone else.
               </p>

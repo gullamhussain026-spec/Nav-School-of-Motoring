@@ -25,7 +25,7 @@ const ContactInfoSidebar = memo(function ContactInfoSidebar() {
           <div className="w-12 h-12 bg-blue-50 border border-blue-100 rounded-2xl flex items-center justify-center mb-3.5 text-blue-600 icon-glow">
             <Phone className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-slate-950 mb-1 font-display">Call for Prices &amp; Offers</h3>
+          <h2 className="text-lg font-bold text-slate-950 mb-1 font-display">Call for Prices &amp; Offers</h2>
           <p className="text-slate-500 mb-4 text-xs sm:text-sm">Fastest way to get current rates &amp; special offers.</p>
           <a
             href={PHONE_HREF}
@@ -43,7 +43,7 @@ const ContactInfoSidebar = memo(function ContactInfoSidebar() {
           <div className="w-12 h-12 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-center mb-3.5 text-emerald-600 icon-glow">
             <WhatsAppIcon className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-slate-950 mb-1 font-display">WhatsApp Instructor</h3>
+          <h2 className="text-lg font-bold text-slate-950 mb-1 font-display">WhatsApp Instructor</h2>
           <p className="text-slate-500 mb-4 text-xs sm:text-sm">Quick replies for booking requests &amp; postcode queries.</p>
           <a
             href={WHATSAPP_HREF}
@@ -63,7 +63,7 @@ const ContactInfoSidebar = memo(function ContactInfoSidebar() {
           <div className="w-12 h-12 bg-slate-100 border border-slate-200 rounded-2xl flex items-center justify-center mb-3.5 text-slate-700 icon-glow">
             <Mail className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-slate-950 mb-1 font-display">Email Us</h3>
+          <h2 className="text-lg font-bold text-slate-950 mb-1 font-display">Email Us</h2>
           <p className="text-slate-500 mb-4 text-xs sm:text-sm">Send lesson or booking enquiries directly by email.</p>
           <a
             href={`mailto:${EMAIL_ADDRESS}`}
@@ -81,7 +81,7 @@ const ContactInfoSidebar = memo(function ContactInfoSidebar() {
           <div className="w-12 h-12 bg-blue-50 border border-blue-100 rounded-2xl flex items-center justify-center mb-3.5 text-blue-600 icon-glow">
             <MapPin className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-slate-950 mb-1 font-display">Business Location</h3>
+          <h2 className="text-lg font-bold text-slate-950 mb-1 font-display">Business Location</h2>
           <p className="text-slate-500 mb-4 text-xs sm:text-sm">Find Nav School of Motoring directly on Google Maps.</p>
 
           <div className="w-full flex flex-col gap-2.5">
@@ -115,7 +115,7 @@ const ContactInfoSidebar = memo(function ContactInfoSidebar() {
           <div className="w-12 h-12 bg-pink-50 border border-pink-100 rounded-2xl flex items-center justify-center mb-3.5 text-[#E1306C] icon-glow">
             <InstagramIcon className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-slate-950 mb-1 font-display">Instagram</h3>
+          <h2 className="text-lg font-bold text-slate-950 mb-1 font-display">Instagram</h2>
           <p className="text-slate-500 mb-4 text-xs sm:text-sm">Follow @nav_schoolofmotoring for passes &amp; updates.</p>
           <a
             href={INSTAGRAM_URL}

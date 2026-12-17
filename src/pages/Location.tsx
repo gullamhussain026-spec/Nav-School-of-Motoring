@@ -202,7 +202,7 @@ function Location() {
 
             <Reveal staggerIndex={2}>
               <div className="bg-slate-950 text-white rounded-2xl p-6 sm:p-7 border border-slate-800 shadow-xl">
-                <h4 className="text-xl font-bold mb-2 font-display">Ready to Book?</h4>
+                <h3 className="text-xl font-bold mb-2 font-display">Ready to Book?</h3>
                 <p className="text-sm text-slate-300 mb-5 leading-relaxed">
                   Contact Nav directly for lesson rates and earliest test preparation availability.
                 </p>

@@ -263,7 +263,7 @@ const StudentPassCard = memo(function StudentPassCard({
         {!isImageFailed ? (
           <img
             src={pass.image}
-            alt={`${pass.reviewer} — ${pass.name}`}
+            alt={`${pass.reviewer} celebrating ${pass.name.toLowerCase()} in Manchester with Nav School of Motoring`}
             width={680}
             height={510}
             referrerPolicy="no-referrer"
@@ -385,7 +385,7 @@ const StudentPassModal = memo(function StudentPassModal({
         <div className="relative h-64 sm:h-72 w-full bg-slate-950 flex items-center justify-center p-2">
           <img
             src={student.image}
-            alt={`${student.reviewer} — ${student.name}`}
+            alt={`${student.reviewer} celebrating ${student.name.toLowerCase()} in Manchester with Nav School of Motoring`}
             width={1360}
             height={1020}
             referrerPolicy="no-referrer"

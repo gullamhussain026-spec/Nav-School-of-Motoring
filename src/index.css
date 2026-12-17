@@ -251,6 +251,18 @@ body {
 }
 
 /* ============================================================================
+   MOBILE & TABLET TOUCH SCROLL PROTECTION (<=1024px / coarse pointer)
+   Avoids full-page GPU backing texture spikes during native touch scrolling
+   ============================================================================ */
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .animate-page-enter,
+  .reveal-visible {
+    will-change: auto;
+  }
+}
+
+/* ============================================================================
    ACCESSIBILITY: RESPECT PREFERS-REDUCED-MOTION
    ============================================================================ */
 

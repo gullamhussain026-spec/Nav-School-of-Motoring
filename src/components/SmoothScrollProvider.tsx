@@ -34,46 +34,28 @@ interface SmoothScrollProviderProps {
   children: ReactNode;
 }
 
+function shouldUseSmoothScroll(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  // Never attach JS scroll/touch listeners on mobile, tablets (<= 1024px), coarse touch pointers, or reduced-motion devices
+  const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobileOrTablet = window.matchMedia('(max-width: 1024px)').matches;
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  return !isReducedMotion && !isMobileOrTablet && !isCoarsePointer;
+}
+
 function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const motionQuery =
-      typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-reduced-motion: reduce)')
-        : null;
-
-    if (motionQuery?.matches) {
-      return;
-    }
-
-    const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-      syncTouch: true,
-      syncTouchLerp: 0.09,
-      touchInertiaExponent: 1.6,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.15,
-      autoRaf: false
-    });
-
-    lenisRef.current = lenis;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const viewportQuery = window.matchMedia('(max-width: 1024px)');
+    const pointerQuery = window.matchMedia('(pointer: coarse)');
 
     let rafId = 0;
-
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
-    };
-
-    const startRaf = () => {
-      if (!rafId && !document.hidden) {
-        rafId = window.requestAnimationFrame(raf);
-      }
-    };
 
     const stopRaf = () => {
       if (rafId) {
@@ -82,35 +64,67 @@ function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       }
     };
 
-    // Pause cleanly when leaving browser tab so returning never causes catch-up stutter
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        stopRaf();
-        lenis.stop();
-      } else {
-        lenis.start();
-        startRaf();
-      }
-    };
-
-    const handleMotionPreferenceChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
-        stopRaf();
-        lenis.destroy();
+    const destroyLenis = () => {
+      stopRaf();
+      if (lenisRef.current) {
+        lenisRef.current.destroy();
         lenisRef.current = null;
       }
     };
 
-    startRaf();
+    const raf = (time: number) => {
+      lenisRef.current?.raf(time);
+      rafId = window.requestAnimationFrame(raf);
+    };
+
+    const startRaf = () => {
+      if (!rafId && lenisRef.current && !document.hidden) {
+        rafId = window.requestAnimationFrame(raf);
+      }
+    };
+
+    const syncEngine = () => {
+      if (!shouldUseSmoothScroll()) {
+        destroyLenis();
+        return;
+      }
+
+      if (!lenisRef.current) {
+        lenisRef.current = new Lenis({
+          lerp: 0.085,
+          smoothWheel: true,
+          syncTouch: false,
+          wheelMultiplier: 0.95,
+          autoRaf: false
+        });
+      }
+
+      startRaf();
+    };
+
+    const handleVisibilityChange = () => {
+      if (!lenisRef.current) return;
+      if (document.hidden) {
+        stopRaf();
+        lenisRef.current.stop();
+      } else {
+        lenisRef.current.start();
+        startRaf();
+      }
+    };
+
+    syncEngine();
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    motionQuery?.addEventListener('change', handleMotionPreferenceChange);
+    motionQuery.addEventListener('change', syncEngine);
+    viewportQuery.addEventListener('change', syncEngine);
+    pointerQuery.addEventListener('change', syncEngine);
 
     return () => {
-      stopRaf();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      motionQuery?.removeEventListener('change', handleMotionPreferenceChange);
-      lenis.destroy();
-      lenisRef.current = null;
+      motionQuery.removeEventListener('change', syncEngine);
+      viewportQuery.removeEventListener('change', syncEngine);
+      pointerQuery.removeEventListener('change', syncEngine);
+      destroyLenis();
     };
   }, []);
 
@@ -121,7 +135,7 @@ function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         lenis.scrollTo(0, { immediate: true, force: true });
       } else {
         lenis.scrollTo(0, {
-          duration: 0.85,
+          duration: 0.8,
           easing: (t) => 1 - Math.pow(1 - t, 4)
         });
       }

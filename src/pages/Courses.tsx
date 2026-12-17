@@ -245,9 +245,9 @@ const LessonFeatureCard = memo(function LessonFeatureCard({ feature }: { feature
         {feature.iconKey === 'car' && <Car className="w-6 h-6" />}
         {feature.iconKey === 'map' && <MapPin className="w-6 h-6" />}
       </div>
-      <h4 className="text-xl font-bold text-slate-950 mb-2 font-display">
+      <h3 className="text-xl font-bold text-slate-950 mb-2 font-display">
         {feature.title}
-      </h4>
+      </h3>
       <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
         {feature.description}
       </p>
@@ -261,9 +261,9 @@ const CoursesCtaBanner = memo(function CoursesCtaBanner() {
       <p className="text-xs sm:text-sm font-semibold text-amber-400 mb-2">
         Custom deals &amp; block booking savings available
       </p>
-      <h3 className="text-2xl sm:text-4xl font-extrabold mb-3.5 font-display text-balance">
+      <h2 className="text-2xl sm:text-4xl font-extrabold mb-3.5 font-display text-balance">
         Ready to Book Your Driving Lessons?
-      </h3>
+      </h2>
       <p className="text-slate-300 mb-8 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
         Give Nav a call directly or send a message on WhatsApp. We provide manual and automatic lessons, and we only provide one-to-one tuition. We pick you up from your home address and drop you off at your home address.
       </p>

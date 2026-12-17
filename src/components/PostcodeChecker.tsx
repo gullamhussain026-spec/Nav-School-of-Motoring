@@ -188,9 +188,9 @@ function PostcodeChecker({ onPostcodeVerified, className = '' }: PostcodeChecker
             <MapPin className="w-3.5 h-3.5 shrink-0" />
             <span>Quick Postcode &amp; Area Checker</span>
           </div>
-          <h3 className="text-lg font-bold text-slate-950 font-display">
+          <h2 className="text-lg font-bold text-slate-950 font-display">
             Check Home Pick-Up Coverage in Manchester
-          </h3>
+          </h2>
         </div>
 
         {/* North vs South Manchester Segmented Selector */}

@@ -80,9 +80,9 @@ function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-white font-semibold mb-4 text-xs tracking-wide text-slate-300">
+            <h2 className="text-white font-semibold mb-4 text-xs tracking-wide text-slate-300">
               Quick Navigation
-            </h3>
+            </h2>
             <ul className="space-y-2.5">
               <li><Link to="/" className="text-slate-400 hover:text-white transition-colors text-xs sm:text-sm">Home</Link></li>
               <li><Link to="/courses" className="text-slate-400 hover:text-white transition-colors text-xs sm:text-sm">Driving Lesson Options</Link></li>
@@ -96,9 +96,9 @@ function Footer() {
 
           {/* Contact Information */}
           <div>
-            <h3 className="text-white font-semibold mb-4 text-xs tracking-wide text-slate-300">
+            <h2 className="text-white font-semibold mb-4 text-xs tracking-wide text-slate-300">
               Contact Nav
-            </h3>
+            </h2>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="h-5 w-5 text-blue-500 shrink-0 mt-0.5" />
@@ -132,9 +132,9 @@ function Footer() {
 
           {/* Business Location & Service Area */}
           <div>
-            <h3 className="text-white font-semibold mb-4 text-xs tracking-wide text-slate-300">
+            <h2 className="text-white font-semibold mb-4 text-xs tracking-wide text-slate-300">
               Our Location
-            </h3>
+            </h2>
             <ul className="space-y-3">
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-blue-500 shrink-0 mt-1" />

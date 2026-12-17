@@ -228,7 +228,7 @@ function Reviews() {
           <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-lg max-w-4xl mx-auto">
           <div className="grid md:grid-cols-5">
             <div className="md:col-span-2 bg-slate-950 p-8 sm:p-10 text-white flex flex-col justify-center">
-              <h3 className="text-2xl sm:text-3xl font-bold mb-3 font-display">Passed your test?</h3>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-3 font-display">Passed your test?</h2>
               <p className="text-slate-300 mb-6 text-sm leading-relaxed">
                 We&apos;d love to hear about your experience. Your feedback helps other Manchester learners find the right instructor.
               </p>
@@ -245,7 +245,7 @@ function Reviews() {
                   <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-2 icon-glow">
                     <Star className="w-7 h-7 fill-current" />
                   </div>
-                  <h4 className="text-xl font-bold text-slate-900">Thank You!</h4>
+                  <h3 className="text-xl font-bold text-slate-900">Thank You!</h3>
                   <p className="text-sm text-slate-600">
                     Your review has been submitted and will be published shortly.
                   </p>
@@ -259,7 +259,7 @@ function Reviews() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <h4 className="text-xl font-bold text-slate-950 mb-4 font-display">Leave a Review</h4>
+                  <h3 className="text-xl font-bold text-slate-950 mb-4 font-display">Leave a Review</h3>
 
                   <div className="space-y-1.5">
                     <label className="block text-xs sm:text-sm font-bold text-slate-700">Rating</label>

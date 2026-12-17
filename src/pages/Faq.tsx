@@ -173,7 +173,7 @@ function Faq() {
         {/* Still Have Questions CTA */}
         <Reveal>
           <div className="bg-slate-50 rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm text-center max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold text-slate-950 mb-2 font-display">Still have questions?</h3>
+            <h2 className="text-2xl font-bold text-slate-950 mb-2 font-display">Still have questions?</h2>
             <p className="text-sm sm:text-base text-slate-600 mb-7">
               Call Nav directly or message on WhatsApp. We are always happy to discuss lesson formats, prices, and test availability.
             </p>

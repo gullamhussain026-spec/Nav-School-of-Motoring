@@ -6,8 +6,7 @@ export const PHONE_NUMBER = "07714 095 402";
 export const PHONE_HREF = "tel:+447714095402";
 export const WHATSAPP_NUMBER = "447714095402";
 export const WHATSAPP_HREF = "https://wa.me/447714095402?text=Hello%20Nav%20School%20of%20Motoring!%20I%20would%20like%20to%20enquire%20about%20booking%20driving%20lessons.";
-// Placeholder UK number for the floating "WhatsApp Us" button — swap 44XXXXXXXXXX with your WhatsApp number
-export const FLOATING_WHATSAPP_URL = "https://wa.me/44XXXXXXXXXX";
+export const FLOATING_WHATSAPP_URL = WHATSAPP_HREF;
 export const EMAIL_ADDRESS = "Navschoolofmotoring@outlook.com";
 export const SCHOOL_NAME = "Nav School of Motoring";
 
